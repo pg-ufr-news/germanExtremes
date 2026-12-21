@@ -105,8 +105,12 @@ def importTerms(maxImports=10, targetLanguage='de'):
         if(countingImports<maxImports):
           if(not column['language'] == targetLanguage):
             #column['term'] = GoogleTranslator(source=column['language'], target=targetLanguage).translate(text=column['term'])
-            column['term'] = doTranslate(column, targetLanguage) #use context of topic
-          column['language'] = targetLanguage
+            try:              
+              column['term'] = doTranslate(column, targetLanguage) #use context of topic
+            except:
+              column['term'] = ''
+            else:
+              column['language'] = targetLanguage
           if(len(column['term'])>1): 
             #termsDF = termsDF.append(column, ignore_index=True)
             columnDF = pd.DataFrame.from_records([column], columns=list(column.keys()))
