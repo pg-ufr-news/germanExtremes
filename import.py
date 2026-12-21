@@ -107,8 +107,8 @@ def importTerms(maxImports=10, targetLanguage='de'):
             #column['term'] = GoogleTranslator(source=column['language'], target=targetLanguage).translate(text=column['term'])
             try:              
               column['term'] = doTranslate(column, targetLanguage) #use context of topic
-            except:
-              print('translation failed')
+            except Exception as X:
+              print(['translation failed', X])
               column['term'] = ''
             else:
               print(['translation succeeded: ', column['term']])
