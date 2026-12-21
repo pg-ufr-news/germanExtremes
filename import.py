@@ -108,8 +108,10 @@ def importTerms(maxImports=10, targetLanguage='de'):
             try:              
               column['term'] = doTranslate(column, targetLanguage) #use context of topic
             except:
+              print('translation failed')
               column['term'] = ''
             else:
+              print(['translation succeeded: ', column['term']])
               column['language'] = targetLanguage
           if(len(column['term'])>1): 
             #termsDF = termsDF.append(column, ignore_index=True)
