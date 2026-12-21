@@ -47,7 +47,7 @@ def doTranslate(column, targetLanguage, tmpTopic = True, lowerCase=True):
   if(lowerCase):
     tmpSource = tmpSource.lower()
   translatorService = lt.getTranslatorByLanguage(column['language'],targetLanguage)
-  print(['used translator: ', translatorService.getTranslatorInfo()])
+  print(['used translator: ', lt.translateInstances])
   tmpTerm = translatorService.translate(tmpSource)
   if (not isinstance(tmpTerm, str)):
     print(['translation failed',tmpSource,tmpTerm])
